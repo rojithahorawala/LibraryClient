@@ -1,6 +1,6 @@
 export interface BookData {
-  Data: string;
-  TemperatureC: number;
-  TemperatureF: number;
-  Summary: string;
+  data: string;
+  author: number;
+  coAuthor: number;
+  summary: string;
 }
