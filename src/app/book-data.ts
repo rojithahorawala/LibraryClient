@@ -1,5 +1,5 @@
 export interface BookData {
-  data: string;
+  date: string;
   author: number;
   coAuthor: number;
   summary: string;
