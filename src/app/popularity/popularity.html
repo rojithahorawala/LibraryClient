@@ -1,0 +1,25 @@
+<p>popularity works!</p>
+@if ((popularityInfo.length > 0)) {
+
+<table>
+  <thead>
+    <tr>
+      <th>People's Thoughts</th>
+      <th>Ranking</th>
+      <th>Numba</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (popularity of popularityInfo; track $index) {
+    <tr>
+      <td>{{ popularity.thoughts }}</td>
+      <td>{{ popularity.popularityChartCount }}</td>
+      <td>{{ popularity.myNumber }}</td>
+    </tr>
+    }
+  </tbody>
+</table>
+} @else {
+<p>Loading</p>
+}

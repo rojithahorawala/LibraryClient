@@ -1,1 +1,5 @@
 <p>inventory works!</p>
+<!-- @if(booksData) { -->
+<p>{{ booksData.title }} is a book by {{ booksData.author }}</p>
+<!-- } -->
+<div>Return to <a [routerLink]="['/book']">Bookz</a></div>

@@ -3,5 +3,5 @@ export interface InventoryData {
   title: string;
   publicationYear: number;
   author: string;
-  sumOfBooks: number;
+  bookCount: number;
 }
