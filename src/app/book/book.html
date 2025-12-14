@@ -11,7 +11,7 @@
   </thead>
 
   <tbody>
-    @for (book of books; track $index) {
+    @for (book of (books$ | async); track $index) {
     <tr>
       <td>
         <a [routerLink]="['/inventory', book.id]">{{ book.id }} </a>

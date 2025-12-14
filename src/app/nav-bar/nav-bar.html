@@ -8,5 +8,13 @@
     <button mat-flat-button color="primary" [routerLink]="['/weather']">Weather</button>|
     <button mat-flat-button color="primary" [routerLink]="['/audiobook']">Audiobook</button>|
     <button mat-flat-button color="primary" [routerLink]="['/book']">Book</button>
+
+    <span class="spacer"></span>
+
+    @if(authService.isLoggedIn()) {
+    <a mat-flat-button color="primary" (click)="authService.logout()">Logout</a>
+    } @else {
+    <a mat-flat-button color="primary" [routerLink]="['/login']">Login</a>
+    }
   </mat-toolbar>
 </header>

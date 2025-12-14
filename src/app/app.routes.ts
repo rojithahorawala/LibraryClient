@@ -7,6 +7,7 @@ import { Book } from './book/book';
 import { Audiobook } from './audiobook/audiobook';
 import { Inventory } from './inventory/inventory';
 import { Popularity } from './popularity/popularity';
+import { Login } from './auth/login';
 
 export const routes: Routes = [
   { path: '', component: Home, pathMatch: 'full' },
@@ -17,4 +18,6 @@ export const routes: Routes = [
   { path: 'audiobook', component: Audiobook },
   { path: 'inventory/:id', component: Inventory },
   { path: 'popularity', component: Popularity },
+  { path: 'popularity/:id', component: Popularity },
+  { path: 'login', component: Login },
 ];

@@ -1,6 +1,3 @@
-<p>popularity works!</p>
-@if ((popularityInfo.length > 0)) {
-
 <table>
   <thead>
     <tr>
@@ -11,7 +8,7 @@
   </thead>
 
   <tbody>
-    @for (popularity of popularityInfo; track $index) {
+    @for (popularity of (popularityInfo$ | async); track $index) {
     <tr>
       <td>{{ popularity.thoughts }}</td>
       <td>{{ popularity.popularityChartCount }}</td>
@@ -20,6 +17,4 @@
     }
   </tbody>
 </table>
-} @else {
 <p>Loading</p>
-}

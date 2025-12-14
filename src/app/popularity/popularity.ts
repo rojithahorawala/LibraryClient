@@ -1,19 +1,20 @@
 import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { PopularityData } from '../popularity-data';
+import { Observable } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-popularity',
-  imports: [],
+  imports: [AsyncPipe],
   templateUrl: './popularity.html',
   styleUrl: './popularity.scss',
 })
 export class Popularity {
-  popularityInfo: PopularityData[] = [];
+  popular: any;
+  popularityInfo$: Observable<PopularityData[]>;
 
   constructor(http: HttpClient) {
-    http.get<PopularityData[]>('http://localhost:5231/api/Popularity').subscribe((result) => {
-      this.popularityInfo = result;
-    });
+    this.popularityInfo$ = http.get<PopularityData[]>('http://localhost:5231/api/Popularity');
   }
 }
