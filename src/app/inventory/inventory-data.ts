@@ -1,7 +1,7 @@
-export interface InventoryData {
-  id: number;
+export  interface InventoryData {
+
   title: string;
-  publicationYear: number;
   author: string;
-  bookCount: number;
+  narrator: string;
+  publicationYear: number;
 }

@@ -1,5 +1,9 @@
-<p>inventory works!</p>
+<!-- <p>inventory works!</p> -->
 <!-- @if(booksData) { -->
-<p>{{ booksData.title }} is a book by {{ booksData.author }}</p>
+ <div >
+    <h2 >INFO</h2>
+<p >{{ booksData.title }} is narratored by {{ booksData.author }}</p>
+
 <!-- } -->
-<div>Return to <a [routerLink]="['/book']">Bookz</a></div>
+<button [routerLink]="['/book']">Return to <a >Books</a></button>
+</div>

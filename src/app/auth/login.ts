@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   ReactiveFormsModule,
   UntypedFormControl,
@@ -7,6 +7,8 @@ import {
 } from '@angular/forms';
 import { AuthService } from './auth-service';
 import { LoginRequest } from './login-request';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-login',
@@ -14,10 +16,13 @@ import { LoginRequest } from './login-request';
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
-export class Login {
+export class Login implements OnInit{
   form!: UntypedFormGroup;
 
-  constructor(private authService: AuthService) {}
+  constructor(private authService: AuthService, private router: Router) {
+
+  }
+
   ngOnInit(): void {
     this.form = new UntypedFormGroup({
       username: new UntypedFormControl('', Validators.required),
@@ -32,6 +37,7 @@ export class Login {
     this.authService.login(loginRequest).subscribe({
       next: (result) => {
         console.log(result);
+        this.router.navigate(['/']);
       },
       error: (error) => {
         console.error('Error: Login failed' + error);

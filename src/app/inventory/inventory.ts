@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { Component } from '@angular/core';
 import { OnInit } from '@angular/core';
 import { InventoryData } from './inventory-data';
@@ -12,15 +12,22 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
   styleUrl: './inventory.scss',
 })
 export class Inventory implements OnInit {
-  booksData!: InventoryData;
+  InventoryData!: InventoryData;
+  booksData: InventoryData = {} as InventoryData;
+  type: string = 'book';
 
   constructor(private http: HttpClient, private activeRoute: ActivatedRoute) {}
+ 
   ngOnInit(): void {
-    let id = this.activeRoute.snapshot.paramMap.get('id');
+   
+    const id = this.activeRoute.snapshot.paramMap.get('id');
+    this.type = this.activeRoute.snapshot.queryParamMap.get('type') ?? 'book';
+
     this.http
       .get<InventoryData>(environment.apiUrl + `api/Books/inventory/${id}`)
-      .subscribe((result) => {
+      .subscribe(result => {
         this.booksData = result;
       });
   }
+
 }

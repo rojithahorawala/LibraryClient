@@ -5,5 +5,5 @@ export interface BookData {
   coAuthor: string;
   language: string;
   publisher: string;
-  publishedYear: number;
+  publicationYear: number;
 }

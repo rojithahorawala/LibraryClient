@@ -1,1 +1,31 @@
-<p>audiobook works!</p>
+<h2>Audiobooks</h2>
+<table>
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th> Author</th>
+            <th> Narrator</th>
+            <th> Language</th>
+            <th> Publication Year</th>
+
+
+
+        </tr>
+    </thead>
+
+    <tbody>
+        @for (audiobook of (audiobooks$ | async ); track $index){
+        <tr>
+            <td>
+                <a [routerLink]="['/inventory', audiobook.id]">{{ audiobook.id }} </a>
+            </td>            
+            <td>{{ audiobook.title }}</td>
+            <td>{{ audiobook.author }}</td>
+            <td>{{ audiobook.narrator }}</td>
+            <td>{{ audiobook.language }}</td>
+            <td>{{ audiobook.publicationYear }}</td>
+        </tr>
+    }
+</table>

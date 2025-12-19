@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { PopularityData } from '../popularity-data';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-popularity',
@@ -15,6 +16,6 @@ export class Popularity {
   popularityInfo$: Observable<PopularityData[]>;
 
   constructor(http: HttpClient) {
-    this.popularityInfo$ = http.get<PopularityData[]>('http://localhost:5231/api/Popularity');
+    this.popularityInfo$ = http.get<PopularityData[]>(environment.apiUrl + 'api/popularity/');
   }
 }
